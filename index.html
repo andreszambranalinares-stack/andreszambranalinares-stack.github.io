@@ -3,279 +3,492 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Andrés Zambrana Linares, estudiante de DAM. Proyectos: Compás, Jerez Bus, LA.PAKI GEMZZ, Carta de Reyes, Zambrana TPV y Alimentación Miguel.">
-  <meta name="theme-color" content="#0F1B2D">
-  <title>Andrés Zambrana · Proyectos</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1B2D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23F2B544'%3EAZ%3C/text%3E%3C/svg%3E">
+  <title>Andrés Zambrana Linares — Desarrollador de aplicaciones</title>
+  <meta name="description" content="Andrés Zambrana Linares, desarrollador de aplicaciones (2º DAM). Compás, Jerez Bus, Zambrana TPV y herramientas internas para empresas.">
+  <meta name="theme-color" content="#F2F0EB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Andrés Zambrana Linares — Desarrollador de aplicaciones">
+  <meta property="og:description" content="Aplicaciones web, de escritorio y herramientas para negocios.">
+  <meta property="og:image" content="https://andreszambranalinares-stack.github.io/img/compas-panel.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121212'/%3E%3Cpath d='M14 80 31 20 48 80M22.5 56h17M52 20h34L52 80h34' fill='none' stroke='%23F2F0EB' stroke-width='8' stroke-linejoin='miter'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <script>
+    // Antes de pintar: activa el modo JS y salta la pantalla de carga si ya se vio en esta visita
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('az-intro')) document.documentElement.classList.add('seen'); } catch (e) {}
+  </script>
   <style>
-    /* Una columna de 1080px: cabecera, Compás destacado a todo el ancho, rejilla de proyectos, lista corta, empresas y contacto */
     :root {
-      --bg: #F4F6F9; --surface: #FFFFFF; --fg: #0F1B2D; --muted: #56657A; --line: #DCE2EA;
-      --ink: #0F1B2D; --ink-fg: #EEF2F7; --amber: #F2B544; --amber-text: #9A6508; --sky: #22679A;
-      --display: "Manrope", "Segoe UI", Helvetica, Arial, sans-serif;
-      --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+      --bg: #F2F0EB; --bg-2: #E9E6DF; --fg: #121212; --muted: #5E5B55; --line: #D6D2C8;
+      --accent: #D2401A; --ink: #121212; --on-ink: #F2F0EB;
+      --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+      --ease: cubic-bezier(.76, 0, .24, 1);
+      --gut: max(20px, env(safe-area-inset-left));
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #0A1320; --surface: #111D2E; --fg: #E8EDF4; --muted: #94A3B8; --line: #22324A;
-        --amber-text: #F2B544; --sky: #7CC4F2; color-scheme: dark; }
+      :root { --bg: #0E0E0D; --bg-2: #171715; --fg: #ECEAE4; --muted: #9A968D; --line: #2A2926;
+        --accent: #FF6A3D; --ink: #ECEAE4; --on-ink: #0E0E0D; color-scheme: dark; }
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--display); font-size: 17px; line-height: 1.6; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; height: auto; display: block; }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
-    .label { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-text); margin: 0 0 10px; }
-    h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
-    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gut); }
+    .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); }
+    .u:hover, a:hover > .u { background-size: 100% 1px; }
 
-    .top { padding-block: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .me { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .mono { width: 44px; height: 44px; border-radius: 11px; background: var(--ink); color: var(--amber); display: grid; place-items: center; font-weight: 800; font-size: 17px; flex: none; }
-    .me strong { display: block; font-size: 17px; line-height: 1.2; }
-    .me small { color: var(--muted); font-size: 14px; }
-    .nav { display: flex; gap: 4px; flex-wrap: wrap; }
-    .nav a { text-decoration: none; font-size: 15px; font-weight: 600; padding: 8px 12px; border-radius: 8px; color: var(--muted); }
-    .nav a:hover { color: var(--fg); background: var(--surface); }
+    /* ---------- Pantalla de carga ---------- */
+    .loader { display: none; }
+    .js .loader { display: flex; position: fixed; inset: 0; z-index: 100; background: var(--ink); color: var(--on-ink);
+      flex-direction: column; justify-content: space-between; padding: 28px var(--gut); }
+    .js.seen .loader, .loader.gone { display: none !important; }
+    .loader-mark { position: absolute; inset: 0; display: grid; place-items: center; }
+    .loader-mark svg { width: clamp(84px, 12vw, 128px); overflow: visible; }
+    .loader-mark path { fill: none; stroke: currentColor; stroke-width: 7; stroke-linejoin: miter; stroke-linecap: square;
+      stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.1s var(--ease) forwards; }
+    .loader-mark path:nth-child(2) { animation-delay: .25s; }
+    .loader-mark path:nth-child(3) { animation-delay: .45s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .loader-top, .loader-bottom { position: relative; display: flex; justify-content: space-between; align-items: end; font-family: var(--mono); font-size: 13px; opacity: .7; }
+    .loader-count { font-family: var(--sans); font-weight: 700; font-size: clamp(56px, 11vw, 140px); line-height: .8; letter-spacing: -.04em; opacity: 1; font-variant-numeric: tabular-nums; }
+    .loader-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; transform-origin: left; transform: scaleX(0); }
+    .loader.out { transform: translateY(-100%); transition: transform .9s var(--ease); }
+    .js:not(.seen) body:not(.ready) { overflow: hidden; }
 
-    .intro { padding-block: 40px 56px; }
-    .intro h1 { font-size: clamp(34px, 6vw, 54px); font-weight: 800; margin-bottom: 18px; max-width: 18ch; }
-    .intro p { color: var(--muted); font-size: 19px; max-width: 60ch; }
+    /* Entrada del contenido tras la carga */
+    .js .rise { display: block; overflow: hidden; }
+    .js .rise > span { display: block; transform: translateY(105%); transition: transform 1s var(--ease); }
+    .js body.ready .rise > span { transform: none; }
+    .js body.ready .rise:nth-of-type(2) > span { transition-delay: .08s; }
+    .js body.ready .rise:nth-of-type(3) > span { transition-delay: .16s; }
+    .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s var(--ease); }
+    .js [data-reveal].in { opacity: 1; transform: none; }
 
-    .feature { background: var(--ink); color: var(--ink-fg); border-radius: 18px; overflow: hidden; }
-    .feature-head { padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
-    .feature .label { color: var(--amber); }
-    .feature-title { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .feature-title img { width: 48px; height: 48px; }
-    .feature h2 { font-size: clamp(30px, 4.4vw, 42px); font-weight: 800; }
-    .feature .lead { font-size: 18px; color: #C9D3E0; margin-bottom: 24px; }
-    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #26384F; border: 1px solid #26384F; border-radius: 10px; overflow: hidden; margin: 0 0 24px; }
-    .facts div { background: #0B1524; padding: 12px 14px; }
-    .facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8FA1B8; }
-    .facts dd { margin: 2px 0 0; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+    /* ---------- Cabecera ---------- */
+    .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .top.scrolled { border-bottom-color: var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; }
+    .brand svg { width: 26px; height: 26px; }
+    .brand svg path { fill: none; stroke: currentColor; stroke-width: 9; stroke-linejoin: miter; }
+    .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+    .nav a:hover { color: var(--accent); }
+
+    /* ---------- Portada ---------- */
+    .hero { padding-block: clamp(56px, 10vw, 140px) clamp(48px, 7vw, 96px); }
+    .hero h1 { font-weight: 800; font-size: clamp(52px, 11.5vw, 168px); line-height: .9; letter-spacing: -.055em; margin-left: -.04em; }
+    .hero h1 .rise + .rise { color: var(--muted); }
+    .hero-foot { margin-top: clamp(36px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 28px 32px; align-items: start; border-top: 1px solid var(--line); padding-top: 22px; }
+    .hero-foot .lead { font-size: clamp(19px, 2vw, 23px); line-height: 1.35; letter-spacing: -.01em; max-width: 30ch; }
+    .hero-foot dt { margin-bottom: 4px; }
+    .hero-foot dd { margin: 0; font-weight: 600; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2F9E44; margin-right: 8px; vertical-align: 1px; }
+
+    /* ---------- Secciones ---------- */
+    section { padding-block: clamp(64px, 9vw, 120px) 0; }
+    .sec-head { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; border-top: 1px solid var(--fg); padding-top: 14px; margin-bottom: clamp(32px, 5vw, 56px); }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -.025em; }
+    .sec-head a { font-size: 15px; font-weight: 500; }
+
+    /* Compás: caso de estudio */
+    .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 72px); }
+    .case-title { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .case-title img { width: 44px; height: 44px; border-radius: 10px; }
+    .case h3 { font-size: clamp(36px, 5vw, 60px); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+    .case .lead { font-size: 19px; line-height: 1.45; margin-bottom: 28px; }
+    .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); margin: 0 0 28px; }
+    .specs div { padding: 12px 0; }
+    .specs div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+    .specs dd { margin: 2px 0 0; font-weight: 700; font-size: 20px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; text-decoration: none; font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 9px; border: 1px solid transparent; }
-    .btn-primary { background: var(--amber); color: #0F1B2D; }
-    .btn-primary:hover { background: #F6C566; }
-    .btn-ghost { border-color: #33475F; color: var(--ink-fg); }
-    .btn-ghost:hover { border-color: #8FA1B8; }
-    .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-    .points li { padding-left: 18px; position: relative; color: #C9D3E0; font-size: 16px; }
-    .points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--amber); }
-    .points b { color: var(--ink-fg); }
-    .stack { font-family: var(--mono); font-size: 13px; color: #8FA1B8; margin-top: 22px; }
-    .shot-main { margin: 0 clamp(12px, 3vw, 44px); border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid #26384F; border-bottom: 0; }
-    .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 24px clamp(12px, 3vw, 44px) clamp(24px, 4vw, 44px); background: #0B1524; }
-    .gallery figure { margin: 0; }
-    .gallery img { border-radius: 8px; border: 1px solid #26384F; aspect-ratio: 5 / 3; object-fit: cover; object-position: top left; width: 100%; }
-    .gallery figcaption { font-size: 14px; color: #8FA1B8; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; padding: 12px 18px; border: 1px solid var(--fg); transition: background .2s, color .2s; }
+    .btn-solid { background: var(--fg); color: var(--bg); }
+    .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-line:hover { background: var(--fg); color: var(--bg); }
+    .btn .arr { transition: transform .3s var(--ease); }
+    .btn:hover .arr { transform: translate(2px, -2px); }
+    .how { list-style: none; padding: 0; margin: 0; counter-reset: how; }
+    .how li { counter-increment: how; display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 16px 0; border-top: 1px solid var(--line); }
+    .how li:last-child { border-bottom: 1px solid var(--line); }
+    .how li::before { content: counter(how, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+    .how b { display: block; font-weight: 600; margin-bottom: 2px; }
+    .how span { color: var(--muted); font-size: 16px; }
+    .stack-line { margin-top: 18px; }
+    .shots { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; border: 1px solid var(--line); background: var(--bg-2); }
+    .shots .main { grid-column: 1 / -1; }
+    .shots .s { grid-column: span 4; }
+    .shots .s img { aspect-ratio: 5 / 3; object-fit: cover; object-position: top left; }
+    .shots figcaption { margin-top: 10px; display: flex; gap: 12px; font-size: 14.5px; color: var(--muted); }
+    .shots figcaption .meta { flex: none; }
 
-    section { padding-top: 72px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
-    .sec-head h2 { font-size: clamp(26px, 3.4vw, 32px); font-weight: 800; }
-    .sec-head a, .links a { color: var(--sky); text-decoration: none; font-weight: 700; font-size: 15px; }
-    .sec-head a:hover, .links a:hover { text-decoration: underline; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-    .card img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; border-bottom: 1px solid var(--line); }
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card h3, .note h3 { font-size: 20px; font-weight: 700; }
-    .card p, .row p, .note p { color: var(--muted); font-size: 15.5px; }
-    .tags { font-family: var(--mono); font-size: 12.5px !important; margin-top: auto; padding-top: 6px; }
-    .links { display: flex; gap: 16px; }
-
-    .rows { margin-top: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-    .row { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 20px; }
-    .row + .row { border-top: 1px solid var(--line); }
-    .row h3 { font-size: 18px; font-weight: 700; }
-    .row .tags { margin: 4px 0 0; padding: 0; }
-
-    .note { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 20px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 24px; align-items: baseline; }
-    .note p { font-size: 16.5px; max-width: 62ch; }
-    .note strong { color: var(--fg); }
-
-    footer { margin-top: 88px; background: var(--ink); color: var(--ink-fg); }
-    .foot { padding-block: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 24px; align-items: center; }
-    .foot h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-    .foot p { color: #8FA1B8; }
-    .mail { font-family: var(--mono); font-size: 15px; color: var(--ink-fg) !important; user-select: all; overflow-wrap: anywhere; }
-
-    @media (max-width: 860px) {
-      .feature-head, .grid, .gallery, .row, .note, .foot { grid-template-columns: minmax(0, 1fr); }
+    /* Índice de proyectos */
+    .index { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    .item { border-bottom: 1px solid var(--line); }
+    .item-row { display: grid; grid-template-columns: 80px minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr) 140px; gap: 8px 24px; align-items: baseline; padding: 26px 0; transition: padding .4s var(--ease); }
+    .item h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; transition: color .25s; }
+    .item p { color: var(--muted); font-size: 15.5px; }
+    .item .links { display: flex; justify-content: flex-end; gap: 18px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+    .item .links a:hover { color: var(--accent); }
+    .item .thumb { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .item:hover .item-row { padding-left: 12px; }
+      .item:hover h3 { color: var(--accent); }
     }
-    @media (max-width: 520px) {
-      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nav { margin-left: -8px; }
-      .nav a { padding: 6px 8px; font-size: 14.5px; }
+    .preview { position: fixed; left: 0; top: 0; z-index: 30; width: 340px; aspect-ratio: 8 / 5; pointer-events: none; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2);
+      opacity: 0; transform: scale(.92); transition: opacity .25s, transform .35s var(--ease); }
+    .preview.on { opacity: 1; transform: scale(1); }
+    .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    /* Experiencia y forma de trabajar */
+    .cols { display: grid; grid-template-columns: 80px repeat(2, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
+    .cols > :first-child { grid-column: 2; }
+    .entry { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+    .entry:last-child { border-bottom: 0; margin-bottom: 0; }
+    .entry h3 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+    .entry .meta { margin: 2px 0 10px; }
+    .entry p:not(.meta) { color: var(--muted); }
+    .entry strong { color: var(--fg); font-weight: 600; }
+    .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+    .tools ul { list-style: none; padding: 0; margin: 6px 0 0; }
+    .tools li { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+
+    /* Contacto */
+    .contact { margin-top: clamp(80px, 12vw, 160px); background: var(--ink); color: var(--on-ink); }
+    .contact .wrap { padding-block: clamp(56px, 9vw, 112px) 28px; }
+    .contact .kicker { color: color-mix(in srgb, var(--on-ink) 60%, transparent); margin-bottom: 18px; }
+    .mail { display: inline-block; font-weight: 800; font-size: clamp(24px, 5.6vw, 76px); letter-spacing: -.045em; line-height: 1.05; overflow-wrap: anywhere; }
+    .mail:hover { color: var(--accent); }
+    .contact-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+    .contact .btn { border-color: var(--on-ink); }
+    .contact .btn-solid { background: var(--on-ink); color: var(--ink); }
+    .contact .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .contact .btn-line { background: transparent; color: var(--on-ink); }
+    .contact .btn-line:hover { background: var(--on-ink); color: var(--ink); }
+    .foot { margin-top: clamp(56px, 9vw, 112px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid color-mix(in srgb, var(--on-ink) 20%, transparent); padding-top: 20px; }
+    .foot .meta { color: color-mix(in srgb, var(--on-ink) 60%, transparent); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-foot .lead { grid-column: 1 / -1; }
+      .case { grid-template-columns: minmax(0, 1fr); }
+      .item-row { grid-template-columns: 56px minmax(0, 1fr) auto; }
+      .item-row p { grid-column: 2 / -1; }
+      .item-row .links { grid-column: 2 / -1; justify-content: flex-start; }
+      .cols { grid-template-columns: minmax(0, 1fr); }
+      .cols > :first-child { grid-column: auto; }
+      .sec-head { grid-template-columns: 56px minmax(0, 1fr) auto; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 680px), (hover: none) {
+      .item .thumb { display: block; grid-column: 2 / -1; margin-top: 10px; border: 1px solid var(--line); aspect-ratio: 8 / 5; object-fit: cover; object-position: top; width: 100%; }
+      .preview { display: none; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .nav { gap: 18px; font-size: 14.5px; }
+      .nav .hide-s { display: none; }
+      .hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .specs div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .specs div:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .shots .s { grid-column: 1 / -1; }
+      .item-row, .sec-head { grid-template-columns: 40px minmax(0, 1fr); }
+      .sec-head a { grid-column: 2; }
+      .tools { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header class="wrap top">
-    <a class="me" href="#">
-      <span class="mono" aria-hidden="true">AZ</span>
-      <span><strong>Andrés Zambrana Linares</strong><small>Estudiante de DAM</small></span>
-    </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="#compas">Compás</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
-      <a href="https://github.com/andreszambranalinares-stack" target="_blank" rel="noopener">GitHub</a>
-    </nav>
+  <!-- Pantalla de carga: el monograma AZ se dibuja mientras carga la página -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-top"><span>Andrés Zambrana Linares</span><span>Portfolio · 2026</span></div>
+    <div class="loader-mark">
+      <svg viewBox="0 0 100 100"><path pathLength="1" d="M14 80 31 20 48 80"/><path pathLength="1" d="M22.5 56h17"/><path pathLength="1" d="M52 20h34L52 80h34"/></svg>
+    </div>
+    <div class="loader-bottom"><span>Cargando</span><span class="loader-count" id="count">0</span></div>
+    <div class="loader-bar" id="bar"></div>
+  </div>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="Andrés Zambrana Linares, inicio">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 80 31 20 48 80M22.5 56h17M52 20h34L52 80h34"/></svg>
+        <span>Andrés Zambrana Linares</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#trabajo">Trabajo</a>
+        <a href="#sobre-mi" class="hide-s">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <div class="wrap intro">
-      <p class="label">Desarrollo de software</p>
-      <h1>Hago aplicaciones web, móviles y herramientas de gestión.</h1>
-      <p>Estudio 2º de Desarrollo de Aplicaciones Multiplataforma. Fuera de clase hago proyectos propios y herramientas para negocios: puntos de venta, inventario, reservas y paneles internos.</p>
+    <div class="wrap hero">
+      <h1><span class="rise"><span>Andrés</span></span><span class="rise"><span>Zambrana</span></span><span class="rise"><span>Linares</span></span></h1>
+      <div class="hero-foot">
+        <p class="lead">Desarrollador de aplicaciones. Hago puntos de venta, apps y herramientas internas para negocios, y proyectos propios como Compás.</p>
+        <dl><dt class="meta">Ahora</dt><dd>2º de DAM</dd></dl>
+        <dl><dt class="meta">Desde</dt><dd>Jerez, <span id="clock">España</span></dd></dl>
+        <dl><dt class="meta">Estado</dt><dd><span class="dot" aria-hidden="true"></span>Abierto a prácticas</dd></dl>
+      </div>
     </div>
 
-    <div class="wrap">
-      <article class="feature" id="compas" aria-labelledby="compas-title">
-        <div class="feature-head">
-          <div>
-            <p class="label">Proyecto destacado</p>
-            <div class="feature-title">
-              <img src="img/compas-logo.svg" alt="" width="48" height="48">
-              <h2 id="compas-title">Compás</h2>
-            </div>
-            <p class="lead">Convierte una tablet Android en un panel de macros para tu PC con Windows. Tocas una tecla y el PC lanza un atajo, abre un programa, te silencia en Discord o cambia de canción. Funciona por la WiFi de casa, sin cuentas ni nube.</p>
-            <dl class="facts">
-              <div><dt>Versión</dt><dd>0.8.1</dd></div>
-              <div><dt>Pruebas</dt><dd>86</dd></div>
-              <div><dt>Windows</dt><dd>10 y 11</dd></div>
-              <div><dt>Licencia</dt><dd>MIT</dd></div>
-            </dl>
-            <div class="actions">
-              <a class="btn btn-primary" href="https://github.com/andreszambranalinares-stack/Compas/releases/latest" target="_blank" rel="noopener">Descargar para Windows</a>
-              <a class="btn btn-ghost" href="https://github.com/andreszambranalinares-stack/Compas" target="_blank" rel="noopener">Ver el código</a>
-            </div>
+    <section class="wrap" id="trabajo" aria-labelledby="t-compas">
+      <div class="sec-head"><span class="meta">01</span><h2>Proyecto destacado</h2></div>
+
+      <article class="case" id="compas">
+        <div data-reveal>
+          <div class="case-title">
+            <img src="img/compas-logo.svg" alt="" width="44" height="44">
+            <h3 id="t-compas">Compás</h3>
           </div>
-          <div>
-            <ul class="points">
-              <li><b>Listas, páginas y carpetas.</b> Rejillas de 3 × 2 hasta 8 × 4 y carpetas de hasta 3 niveles.</li>
-              <li><b>Macros por pasos.</b> Atajos, texto, ratón, volumen, abrir apps de la Microsoft Store o una web en el navegador que elijas.</li>
-              <li><b>Seguro en la red de casa.</b> Conexión cifrada con certificado propio y emparejamiento con un código de 6 cifras que caduca en 2 minutos.</li>
-              <li><b>Instalador sin administrador.</b> Icono en la bandeja, copias de seguridad diarias y vuelta a la versión anterior si una actualización falla.</li>
-            </ul>
-            <p class="stack">Node 22 · TypeScript · Fastify · SQLite · AutoHotkey v2 · Playwright</p>
+          <p class="lead">Convierte una tablet Android en un panel de macros para tu PC con Windows. Tocas una tecla y el PC lanza un atajo, abre un programa, te silencia en Discord o cambia de canción. Funciona por la WiFi de casa, sin cuentas ni nube.</p>
+          <dl class="specs">
+            <div><dt class="meta">Versión</dt><dd>0.8.1</dd></div>
+            <div><dt class="meta">Pruebas</dt><dd>86</dd></div>
+            <div><dt class="meta">Windows</dt><dd>10 y 11</dd></div>
+            <div><dt class="meta">Licencia</dt><dd>MIT</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://github.com/andreszambranalinares-stack/Compas/releases/latest" target="_blank" rel="noopener">Descargar para Windows <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-line" href="https://github.com/andreszambranalinares-stack/Compas" target="_blank" rel="noopener">Ver el código <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="shot-main">
-          <img src="img/compas-panel.webp" width="1600" height="960" alt="Panel de Compás con la lista Streaming: teclas para OBS, Directo, Grabar, Twitch, Discord, Spotify y volumen">
-        </div>
-        <div class="gallery">
-          <figure>
-            <img src="img/compas-edicion.webp" width="900" height="540" loading="lazy" alt="Modo edición de Compás con el menú de cada tecla">
-            <figcaption>Modo edición: arrastrar, copiar, deshacer y rehacer.</figcaption>
-          </figure>
-          <figure>
-            <img src="img/compas-editor-apps.webp" width="900" height="540" loading="lazy" alt="Selector de apps del menú Inicio con sus iconos">
-            <figcaption>Abre cualquier app del menú Inicio, con su icono.</figcaption>
-          </figure>
-          <figure>
-            <img src="img/compas-ventana-pc.webp" width="900" height="736" loading="lazy" alt="Ventana de Compás en el PC con el código de emparejamiento y las copias de seguridad">
-            <figcaption>Ventana del PC: emparejar tablets y copias de seguridad.</figcaption>
-          </figure>
+        <div data-reveal>
+          <ol class="how">
+            <li><div><b>Listas, páginas y carpetas</b><span>Rejillas de 3 × 2 hasta 8 × 4 y carpetas de hasta 3 niveles.</span></div></li>
+            <li><div><b>Macros por pasos</b><span>Atajos, texto, ratón, volumen, apps de la Microsoft Store o una web en el navegador que elijas.</span></div></li>
+            <li><div><b>Seguro en la red de casa</b><span>Conexión cifrada con certificado propio y emparejamiento con un código de 6 cifras que caduca en 2 minutos.</span></div></li>
+            <li><div><b>Instalador sin administrador</b><span>Icono en la bandeja, copias de seguridad diarias y vuelta a la versión anterior si una actualización falla.</span></div></li>
+          </ol>
+          <p class="meta stack-line">Node 22 · TypeScript · Fastify · SQLite · AutoHotkey v2 · Playwright</p>
         </div>
       </article>
-    </div>
 
-    <section class="wrap" id="proyectos" aria-labelledby="proyectos-title">
-      <div class="sec-head">
-        <h2 id="proyectos-title">Más proyectos</h2>
-        <a href="https://github.com/andreszambranalinares-stack?tab=repositories" target="_blank" rel="noopener">Todos los repositorios</a>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <img src="img/jerezbus.webp" width="960" height="600" loading="lazy" alt="Jerez Bus: listado de líneas de autobús urbano de Jerez">
-          <div class="card-body">
-            <h3>Jerez Bus</h3>
-            <p>Líneas, paradas y horarios de los autobuses de Jerez. Planifica trayectos y guarda rutas favoritas.</p>
-            <p class="tags">React · TypeScript · Drizzle</p>
-            <div class="links">
-              <a href="https://jerez-bus-facil.andreszambranalinare.chatgpt.site/" target="_blank" rel="noopener">Abrir web</a>
-              <a href="https://github.com/andreszambranalinares-stack/jerez-bus" target="_blank" rel="noopener">Código</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="img/lapaki.webp" width="960" height="600" loading="lazy" alt="Portada de la web de LA.PAKI GEMZZ">
-          <div class="card-body">
-            <h3>LA.PAKI GEMZZ</h3>
-            <p>Web de gemas dentales en Jerez: galería de trabajos con filtros, catálogo y reserva de citas.</p>
-            <p class="tags">HTML · CSS · JavaScript</p>
-            <div class="links">
-              <a href="https://andreszambranalinares-stack.github.io/lapakigemzz/" target="_blank" rel="noopener">Abrir web</a>
-              <a href="https://github.com/andreszambranalinares-stack/lapakigemzz" target="_blank" rel="noopener">Código</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="img/reyes.webp" width="960" height="600" loading="lazy" alt="Pantalla de entrada de Carta de Reyes">
-          <div class="card-body">
-            <h3>Carta de Reyes</h3>
-            <p>App familiar: cada uno escribe su carta y los demás reservan en secreto qué van a regalar. El dueño de la carta no ve las reservas.</p>
-            <p class="tags">JavaScript · Supabase</p>
-            <div class="links">
-              <a href="https://github.com/andreszambranalinares-stack/carta-de-reyes" target="_blank" rel="noopener">Código</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="rows">
-        <article class="row">
-          <h3>Zambrana TPV</h3>
-          <div>
-            <p>Punto de venta para hostelería: mesas, comandas, roles de usuario y gestión de alérgenos.</p>
-            <p class="tags">JavaScript · PWA</p>
-          </div>
-          <div class="links">
-            <a href="https://andreszambranalinares-stack.github.io/Zambrana-TPV/" target="_blank" rel="noopener">Abrir web</a>
-            <a href="https://github.com/andreszambranalinares-stack/Zambrana-TPV" target="_blank" rel="noopener">Código</a>
-          </div>
-        </article>
-        <article class="row">
-          <h3>Alimentación Miguel</h3>
-          <div>
-            <p>TPV e inventario para una tienda de alimentación: caja, lector de códigos de barras, stock e informes.</p>
-            <p class="tags">Java · Spring Boot · React · PostgreSQL</p>
-          </div>
-          <div class="links">
-            <a href="https://github.com/andreszambranalinares-stack/TPVAlimentacion-Miguel" target="_blank" rel="noopener">Código</a>
-          </div>
-        </article>
+      <div class="shots">
+        <figure class="main" data-reveal>
+          <img src="img/compas-panel.webp" width="1600" height="960" alt="Panel de Compás con la lista Streaming: teclas para OBS, Directo, Grabar, Twitch, Discord, Spotify y volumen">
+          <figcaption><span class="meta">Fig. 1</span>El panel en la tablet, con la lista de streaming.</figcaption>
+        </figure>
+        <figure class="s" data-reveal>
+          <img src="img/compas-edicion.webp" width="900" height="540" loading="lazy" alt="Modo edición de Compás con el menú de cada tecla">
+          <figcaption><span class="meta">Fig. 2</span>Modo edición: arrastrar, copiar, deshacer y rehacer.</figcaption>
+        </figure>
+        <figure class="s" data-reveal>
+          <img src="img/compas-editor-apps.webp" width="900" height="540" loading="lazy" alt="Selector de apps del menú Inicio con sus iconos">
+          <figcaption><span class="meta">Fig. 3</span>Abre cualquier app del menú Inicio, con su icono.</figcaption>
+        </figure>
+        <figure class="s" data-reveal>
+          <img src="img/compas-ventana-pc.webp" width="900" height="736" loading="lazy" alt="Ventana de Compás en el PC con el código de emparejamiento y las copias de seguridad">
+          <figcaption><span class="meta">Fig. 4</span>Ventana del PC: emparejar tablets y copias.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="empresas-title">
-      <div class="note">
-        <h3 id="empresas-title">Trabajo para empresas</h3>
-        <p>He desarrollado herramientas internas para <strong>Marruzella S.L.</strong> Ese código no está publicado: prefiero mantenerlo en privado.</p>
+    <section class="wrap" aria-labelledby="t-mas">
+      <div class="sec-head"><span class="meta">02</span><h2 id="t-mas">Más proyectos</h2><a class="u" href="https://github.com/andreszambranalinares-stack?tab=repositories" target="_blank" rel="noopener">Todos los repositorios ↗</a></div>
+      <ul class="index" id="index">
+        <li class="item" data-img="img/jerezbus.webp">
+          <div class="item-row">
+            <span class="meta">02.1</span>
+            <h3>Jerez Bus</h3>
+            <p>Líneas, paradas y horarios de los autobuses de Jerez. Planifica trayectos y guarda rutas favoritas.</p>
+            <p class="meta">React · TypeScript · Drizzle</p>
+            <div class="links">
+              <a href="https://jerez-bus-facil.andreszambranalinare.chatgpt.site/" target="_blank" rel="noopener">Web ↗</a>
+              <a href="https://github.com/andreszambranalinares-stack/jerez-bus" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+            <img class="thumb" src="img/jerezbus.webp" width="960" height="600" loading="lazy" alt="Jerez Bus: listado de líneas de autobús urbano">
+          </div>
+        </li>
+        <li class="item" data-img="img/lapaki.webp">
+          <div class="item-row">
+            <span class="meta">02.2</span>
+            <h3>LA.PAKI GEMZZ</h3>
+            <p>Web de gemas dentales: galería de trabajos con filtros, catálogo y reserva de citas.</p>
+            <p class="meta">HTML · CSS · JavaScript</p>
+            <div class="links">
+              <a href="https://andreszambranalinares-stack.github.io/lapakigemzz/" target="_blank" rel="noopener">Web ↗</a>
+              <a href="https://github.com/andreszambranalinares-stack/lapakigemzz" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+            <img class="thumb" src="img/lapaki.webp" width="960" height="600" loading="lazy" alt="Portada de la web de LA.PAKI GEMZZ">
+          </div>
+        </li>
+        <li class="item" data-img="img/reyes.webp">
+          <div class="item-row">
+            <span class="meta">02.3</span>
+            <h3>Carta de Reyes</h3>
+            <p>App familiar: cada uno escribe su carta y los demás reservan en secreto qué van a regalar. El dueño de la carta no ve las reservas.</p>
+            <p class="meta">JavaScript · Supabase</p>
+            <div class="links">
+              <a href="https://github.com/andreszambranalinares-stack/carta-de-reyes" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+            <img class="thumb" src="img/reyes.webp" width="960" height="600" loading="lazy" alt="Pantalla de entrada de Carta de Reyes">
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-row">
+            <span class="meta">02.4</span>
+            <h3>Zambrana TPV</h3>
+            <p>Punto de venta para hostelería: mesas, comandas, roles de usuario y gestión de alérgenos.</p>
+            <p class="meta">JavaScript · PWA</p>
+            <div class="links">
+              <a href="https://andreszambranalinares-stack.github.io/Zambrana-TPV/" target="_blank" rel="noopener">Web ↗</a>
+              <a href="https://github.com/andreszambranalinares-stack/Zambrana-TPV" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="item-row">
+            <span class="meta">02.5</span>
+            <h3>Alimentación Miguel</h3>
+            <p>TPV e inventario para una tienda de alimentación: caja, lector de códigos de barras, stock e informes.</p>
+            <p class="meta">Java · Spring Boot · React · PostgreSQL</p>
+            <div class="links">
+              <a href="https://github.com/andreszambranalinares-stack/TPVAlimentacion-Miguel" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="sobre-mi" aria-labelledby="t-sobre">
+      <div class="sec-head"><span class="meta">03</span><h2 id="t-sobre">Sobre mí</h2></div>
+      <div class="cols">
+        <div data-reveal>
+          <article class="entry">
+            <h3>Marruzella S.L.</h3>
+            <p class="meta">Herramientas internas</p>
+            <p>Desarrollo herramientas de gestión para el día a día de la empresa. El código es privado, así que no está publicado.</p>
+          </article>
+          <article class="entry">
+            <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
+            <p class="meta">Ciclo superior · 2º curso</p>
+            <p>Fuera de clase hago proyectos propios y herramientas para negocios: puntos de venta, inventario, reservas y paneles internos.</p>
+          </article>
+        </div>
+        <div data-reveal>
+          <article class="entry">
+            <h3>Cómo trabajo</h3>
+            <p>Uso <strong>Claude Code</strong> y <strong>Codex</strong> a diario para avanzar más rápido en tests, refactors y revisión de código. La arquitectura, las decisiones y la revisión de cada cambio son mías, y las pruebas automáticas comprueban que todo funciona antes de publicar.</p>
+          </article>
+          <div class="tools">
+            <div><p class="meta">Lenguajes y frameworks</p>
+              <ul><li>TypeScript y JavaScript</li><li>Java · Spring Boot</li><li>React · Node · Fastify</li><li>HTML y CSS</li></ul></div>
+            <div><p class="meta">Datos y herramientas</p>
+              <ul><li>PostgreSQL · SQLite · Supabase</li><li>Playwright</li><li>Git y GitHub</li><li>Claude Code · Codex</li></ul></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer id="contacto">
-    <div class="wrap foot">
-      <div>
-        <h2>Contacto</h2>
-        <p>Si quieres hablar de un proyecto o de prácticas, escríbeme.</p>
-        <p class="mail">andreszambranalinares@gmail.com</p>
+  <footer class="contact" id="contacto">
+    <div class="wrap">
+      <p class="meta kicker">04 — Contacto</p>
+      <a class="mail" href="mailto:andreszambranalinares@gmail.com">andreszambranalinares<br>@gmail.com</a>
+      <div class="contact-actions">
+        <button class="btn btn-solid" type="button" id="copy">Copiar correo</button>
+        <a class="btn btn-line" href="https://github.com/andreszambranalinares-stack" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:andreszambranalinares@gmail.com">Enviar correo</a>
-        <a class="btn btn-ghost" href="https://github.com/andreszambranalinares-stack" target="_blank" rel="noopener">GitHub</a>
+      <div class="foot">
+        <span class="meta">© 2026 Andrés Zambrana Linares</span>
+        <a class="meta u" href="#">Volver arriba ↑</a>
       </div>
     </div>
   </footer>
+
+  <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+
+  <script>
+  (function () {
+    var root = document.documentElement, body = document.body;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Pantalla de carga: el contador sigue la carga real, con un mínimo para que se vea el logo */
+    function start() { body.classList.add('ready'); reveal(); }
+    if (root.classList.contains('seen')) { start(); }
+    else {
+      var loader = document.getElementById('loader'), count = document.getElementById('count'), bar = document.getElementById('bar');
+      var t0 = performance.now(), minT = reduce ? 0 : 1200, loaded = false, shown = 0, done = false;
+      addEventListener('load', function () { loaded = true; });
+      setTimeout(function () { loaded = true; }, 2500);
+      (function tick(now) {
+        var target = Math.min((now - t0) / minT, 1) * (loaded ? 100 : 90);
+        shown += (target - shown) * (reduce ? 1 : .12);
+        if (loaded && now - t0 >= minT && shown > 99.5) shown = 100;
+        count.textContent = Math.round(shown);
+        bar.style.transform = 'scaleX(' + shown / 100 + ')';
+        if (shown < 100) return requestAnimationFrame(tick);
+        if (done) return; done = true;
+        try { sessionStorage.setItem('az-intro', '1'); } catch (e) {}
+        setTimeout(function () {
+          loader.classList.add('out');
+          setTimeout(start, reduce ? 0 : 350);
+          setTimeout(function () { loader.classList.add('gone'); }, reduce ? 0 : 950);
+        }, reduce ? 0 : 200);
+      })(t0);
+    }
+
+    /* Aparición suave al hacer scroll */
+    function reveal() {
+      var els = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    /* Borde de la cabecera al bajar */
+    var top = document.getElementById('top');
+    addEventListener('scroll', function () { top.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+
+    /* Hora local en España */
+    var clock = document.getElementById('clock');
+    function time() {
+      try { clock.textContent = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date()) + ' h'; } catch (e) {}
+    }
+    time(); setInterval(time, 30000);
+
+    /* Vista previa de la captura que sigue al ratón en la lista de proyectos */
+    var pv = document.getElementById('preview'), pvImg = pv.querySelector('img');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+      function loop() { cx += (x - cx) * .18; cy += (y - cy) * .18; pv.style.left = cx + 'px'; pv.style.top = cy + 'px';
+        raf = Math.abs(x - cx) + Math.abs(y - cy) > .5 ? requestAnimationFrame(loop) : 0; }
+      document.querySelectorAll('.item[data-img]').forEach(function (it) {
+        it.addEventListener('mouseenter', function (e) { pvImg.src = it.dataset.img; cx = x = e.clientX + 28; cy = y = e.clientY - 110; pv.classList.add('on'); loop(); });
+        it.addEventListener('mouseleave', function () { pv.classList.remove('on'); });
+        it.addEventListener('mousemove', function (e) { x = e.clientX + 28; y = e.clientY - 110; if (!raf) raf = requestAnimationFrame(loop); });
+      });
+    }
+
+    /* Copiar el correo */
+    var copy = document.getElementById('copy');
+    copy.addEventListener('click', function () {
+      var mail = 'andreszambranalinares@gmail.com';
+      function ok() { copy.textContent = 'Copiado'; setTimeout(function () { copy.textContent = 'Copiar correo'; }, 1800); }
+      if (navigator.clipboard) navigator.clipboard.writeText(mail).then(ok, function () { location.href = 'mailto:' + mail; });
+      else location.href = 'mailto:' + mail;
+    });
+  })();
+  </script>
 </body>
 </html>
