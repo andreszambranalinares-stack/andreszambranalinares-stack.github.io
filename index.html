@@ -18,6 +18,18 @@
   <script>
     // Antes de pintar: activa el modo JS. La pantalla de carga sale en cada visita (ordenador y móvil).
     document.documentElement.classList.add('js');
+    // En el móvil, la barra del navegador toma el color de la pantalla de carga mientras se ve
+    (function () {
+      var m = document.createElement('meta'); m.name = 'theme-color'; m.id = 'tc-loader';
+      m.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#ECEAE4' : '#121212';
+      document.head.insertBefore(m, document.head.firstChild);
+    })();
+    // Red de seguridad: si algo falla, la pantalla de carga se quita sola a los 6 segundos
+    setTimeout(function () {
+      var l = document.getElementById('loader');
+      if (l && !l.classList.contains('gone')) { l.classList.add('gone'); document.body.classList.add('ready'); }
+      var tc = document.getElementById('tc-loader'); if (tc) tc.remove();
+    }, 6000);
   </script>
   <style>
     :root {
@@ -483,7 +495,10 @@
         setTimeout(function () {
           loader.classList.add('out');
           setTimeout(start, 350);
-          setTimeout(function () { loader.classList.add('gone'); }, 950);
+          setTimeout(function () {
+            loader.classList.add('gone');
+            var tc = document.getElementById('tc-loader'); if (tc) tc.remove();
+          }, 950);
         }, 200);
       })(t0);
     }
