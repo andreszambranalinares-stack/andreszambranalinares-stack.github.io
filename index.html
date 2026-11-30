@@ -16,9 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <script>
-    // Antes de pintar: activa el modo JS y salta la pantalla de carga si ya se vio en esta visita
+    // Antes de pintar: activa el modo JS. La pantalla de carga sale en cada visita (ordenador y móvil).
     document.documentElement.classList.add('js');
-    try { if (sessionStorage.getItem('az-intro')) document.documentElement.classList.add('seen'); } catch (e) {}
   </script>
   <style>
     :root {
@@ -48,9 +47,11 @@
 
     /* ---------- Pantalla de carga ---------- */
     .loader { display: none; }
-    .js .loader { display: flex; position: fixed; inset: 0; z-index: 100; background: var(--ink); color: var(--on-ink);
-      flex-direction: column; justify-content: space-between; padding: 28px var(--gut); }
-    .js.seen .loader, .loader.gone { display: none !important; }
+    .js .loader { display: flex; position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 100; background: var(--ink); color: var(--on-ink);
+      flex-direction: column; justify-content: space-between;
+      padding: max(28px, env(safe-area-inset-top)) max(var(--gut), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) var(--gut);
+      touch-action: none; overscroll-behavior: contain; }
+    .loader.gone { display: none !important; }
     .loader-mark { position: absolute; inset: 0; display: grid; place-items: center; }
     .loader-mark svg { width: clamp(84px, 12vw, 128px); overflow: visible; }
     .loader-mark path { fill: none; stroke: currentColor; stroke-width: 7; stroke-linejoin: miter; stroke-linecap: square;
@@ -58,11 +59,13 @@
     .loader-mark path:nth-child(2) { animation-delay: .25s; }
     .loader-mark path:nth-child(3) { animation-delay: .45s; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
-    .loader-top, .loader-bottom { position: relative; display: flex; justify-content: space-between; align-items: end; font-family: var(--mono); font-size: 13px; opacity: .7; }
+    .loader-top, .loader-bottom { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 16px; font-family: var(--mono); font-size: 13px; opacity: .7; }
+    .loader-top { opacity: 0; animation: fade .6s .15s ease forwards; }
+    @keyframes fade { to { opacity: .7; } }
     .loader-count { font-family: var(--sans); font-weight: 700; font-size: clamp(56px, 11vw, 140px); line-height: .8; letter-spacing: -.04em; opacity: 1; font-variant-numeric: tabular-nums; }
     .loader-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; transform-origin: left; transform: scaleX(0); }
     .loader.out { transform: translateY(-100%); transition: transform .9s var(--ease); }
-    .js:not(.seen) body:not(.ready) { overflow: hidden; }
+    .js body:not(.ready) { overflow: hidden; }
 
     /* Entrada del contenido tras la carga */
     .js .rise { display: block; overflow: hidden; }
@@ -206,6 +209,28 @@
       .item-row, .sec-head { grid-template-columns: 40px minmax(0, 1fr); }
       .sec-head a { grid-column: 2; }
       .tools { grid-template-columns: minmax(0, 1fr); }
+      /* Cabecera en una sola línea */
+      .top .wrap { height: 56px; gap: 12px; }
+      .brand { font-size: 14px; gap: 10px; min-width: 0; }
+      .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .nav a { padding-block: 10px; }
+      /* Portada */
+      .hero { padding-top: 40px; }
+      .hero-foot dl:last-child { grid-column: 1 / -1; }
+      /* Botones a todo el ancho, más fáciles de pulsar con el dedo */
+      .actions .btn, .contact-actions .btn { flex: 1 1 100%; justify-content: center; padding-block: 14px; }
+      .shots { gap: 24px; }
+      .shots figcaption { font-size: 14px; }
+      /* Pantalla de carga en móvil */
+      .loader-top { flex-wrap: wrap; font-size: 12px; }
+      .loader-bottom { font-size: 12px; }
+      .loader-count { font-size: clamp(64px, 22vw, 110px); }
+      .loader-mark svg { width: clamp(80px, 26vw, 112px); }
+    }
+    @media (max-width: 480px) {
+      .brand span { display: none; }
+      .brand svg { width: 30px; height: 30px; }
+      .nav { gap: 22px; font-size: 15px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -421,30 +446,51 @@
     var root = document.documentElement, body = document.body;
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* Pantalla de carga: el contador sigue la carga real, con un mínimo para que se vea el logo */
-    function start() { body.classList.add('ready'); reveal(); }
-    if (root.classList.contains('seen')) { start(); }
-    else {
-      var loader = document.getElementById('loader'), count = document.getElementById('count'), bar = document.getElementById('bar');
-      var t0 = performance.now(), minT = reduce ? 0 : 1200, loaded = false, shown = 0, done = false;
-      addEventListener('load', function () { loaded = true; });
-      setTimeout(function () { loaded = true; }, 2500);
-      (function tick(now) {
+    /* Pantalla de carga: sale SIEMPRE al entrar (ordenador y móvil).
+       El contador sigue la carga real, con un mínimo para que se vea el logo dibujarse. */
+    var loader = document.getElementById('loader'), count = document.getElementById('count'), bar = document.getElementById('bar');
+    var loaded = document.readyState === 'complete', revealed = false;
+    addEventListener('load', function () { loaded = true; });
+    setTimeout(function () { loaded = true; }, 3000); // por si alguna imagen tarda: nunca se queda atascada
+
+    function start() {
+      body.classList.add('ready');
+      if (!revealed) { revealed = true; reveal(); }
+    }
+
+    function intro() {
+      var t0 = performance.now(), minT = 1400, shown = 0, done = false;
+      body.classList.remove('ready');
+      loader.classList.remove('out', 'gone');
+      count.textContent = '0';
+      bar.style.transform = 'scaleX(0)';
+      // Reinicia el dibujo del monograma AZ
+      loader.querySelectorAll('.loader-mark path, .loader-top').forEach(function (p) {
+        p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+      });
+      scrollTo(0, 0);
+      var last = t0;
+      (function tick() {
+        // Basado en el tiempo real, no en los fotogramas: va igual de rápido en un móvil lento
+        var now = performance.now(), dt = Math.min(now - last, 200); last = now;
         var target = Math.min((now - t0) / minT, 1) * (loaded ? 100 : 90);
-        shown += (target - shown) * (reduce ? 1 : .12);
-        if (loaded && now - t0 >= minT && shown > 99.5) shown = 100;
+        shown += (target - shown) * (1 - Math.pow(.88, dt / 16.7));
+        if ((loaded && now - t0 >= minT && shown > 99.5) || now - t0 > 4000) shown = 100;
         count.textContent = Math.round(shown);
         bar.style.transform = 'scaleX(' + shown / 100 + ')';
         if (shown < 100) return requestAnimationFrame(tick);
         if (done) return; done = true;
-        try { sessionStorage.setItem('az-intro', '1'); } catch (e) {}
         setTimeout(function () {
           loader.classList.add('out');
-          setTimeout(start, reduce ? 0 : 350);
-          setTimeout(function () { loader.classList.add('gone'); }, reduce ? 0 : 950);
-        }, reduce ? 0 : 200);
+          setTimeout(start, 350);
+          setTimeout(function () { loader.classList.add('gone'); }, 950);
+        }, 200);
       })(t0);
     }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    intro();
+    // Si vuelves con el botón "atrás" (el navegador restaura la página de memoria), vuelve a salir
+    addEventListener('pageshow', function (e) { if (e.persisted) intro(); });
 
     /* Aparición suave al hacer scroll */
     function reveal() {
