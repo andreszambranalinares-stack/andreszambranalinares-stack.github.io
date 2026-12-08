@@ -1,6 +1,6 @@
 # Andrés Zambrana Linares Portfolio
 
-Web personal con mis proyectos: Compás como proyecto destacado, Jerez Bus, LA.PAKI GEMZZ, Carta de Reyes, Zambrana TPV y Alimentación Miguel.
+Web personal con mis proyectos: Compás como proyecto destacado, pahartARTE (proyecto de fin de grado), Jerez Bus, LA.PAKI GEMZZ, Carta de Reyes y Zambrana TPV.
 
 **[Abrir la web](https://andreszambranalinares-stack.github.io/)**
 

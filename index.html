@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Andrés Zambrana Linares — Desarrollador de aplicaciones</title>
-  <meta name="description" content="Andrés Zambrana Linares, desarrollador de aplicaciones (2º DAM). Compás, Jerez Bus, Zambrana TPV y herramientas internas para empresas.">
+  <meta name="description" content="Andrés Zambrana Linares, desarrollador de aplicaciones (2º DAM). pahartARTE, Compás, Jerez Bus, Zambrana TPV y herramientas internas para empresas.">
   <meta name="theme-color" content="#F2F0EB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Andrés Zambrana Linares — Desarrollador de aplicaciones">
@@ -168,6 +168,9 @@
     .shots figcaption { margin-top: 10px; display: flex; gap: 12px; font-size: 14.5px; color: var(--muted); }
     .shots figcaption .meta { flex: none; }
 
+    .shots .wide { grid-column: span 8; }
+    .shots .phone { grid-column: span 4; }
+
     /* Índice de proyectos */
     .index { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
     .item { border-bottom: 1px solid var(--line); }
@@ -238,7 +241,7 @@
       .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .specs div:nth-child(3) { padding-left: 0; border-left: 0; }
       .specs div:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .shots .s { grid-column: 1 / -1; }
+      .shots .s, .shots .wide, .shots .phone { grid-column: 1 / -1; }
       .item-row, .sec-head { grid-template-columns: 40px minmax(0, 1fr); }
       .sec-head a { grid-column: 2; }
       .tools { grid-template-columns: minmax(0, 1fr); }
@@ -368,12 +371,57 @@
       </div>
     </section>
 
+    <section class="wrap" id="tfg" aria-labelledby="t-tfg">
+      <div class="sec-head"><span class="meta">02</span><h2>Proyecto de fin de grado</h2></div>
+
+      <article class="case">
+        <div data-reveal>
+          <div class="case-title"><h3 id="t-tfg">pahartARTE</h3></div>
+          <p class="lead">Plataforma web para que estudiantes de arte y artistas emergentes de Jerez muestren su porfolio y vendan sus obras a precio fijo o en subasta.</p>
+          <dl class="specs">
+            <div><dt class="meta">Fase</dt><dd>Diseño</dd></div>
+            <div><dt class="meta">Desarrollo</dt><dd>2027</dd></div>
+            <div><dt class="meta">Tablas</dt><dd>13</dd></div>
+            <div><dt class="meta">Perfiles</dt><dd>4</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://www.figma.com/proto/M4V3pE97p837paWZCncjp9/pahartARTE?node-id=11-5681&amp;starting-point-node-id=11%3A5681" target="_blank" rel="noopener">Ver el prototipo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-line" href="https://github.com/andreszambranalinares-stack/pahartARTE" target="_blank" rel="noopener">Repositorio <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div data-reveal>
+          <ol class="how">
+            <li><div><b>Porfolio de artista</b><span>Cada artista publica, edita y retira sus obras y responde a las solicitudes de compra.</span></div></li>
+            <li><div><b>Venta directa y subastas</b><span>Compra a precio fijo o puja, con 24 horas para pagar.</span></div></li>
+            <li><div><b>Cuatro perfiles</b><span>Visitante, usuario registrado, artista y administrador.</span></div></li>
+            <li><div><b>Diseño terminado antes del código</b><span>Anteproyecto, base de datos, pantallas de escritorio y móvil y guía de estilo. El desarrollo va de enero a abril de 2027.</span></div></li>
+          </ol>
+          <p class="meta stack-line">Previsto: Angular, Ionic, Node, Express, MySQL, Sequelize, Stripe, Docker</p>
+        </div>
+      </article>
+
+      <div class="shots">
+        <figure class="main" data-reveal>
+          <img src="img/pahartarte-inicio.webp" width="1240" height="775" loading="lazy" alt="Diseño de la portada de pahartARTE con obras recientes y sus precios">
+          <figcaption><span class="meta">Fig. 5</span>Diseño de la portada en escritorio.</figcaption>
+        </figure>
+        <figure class="wide" data-reveal>
+          <img src="img/pahartarte-subasta.webp" width="1000" height="760" loading="lazy" alt="Diseño de una obra en subasta con puja actual y últimas pujas">
+          <figcaption><span class="meta">Fig. 6</span>Obra en subasta: puja actual, plazo y últimas pujas.</figcaption>
+        </figure>
+        <figure class="phone" data-reveal>
+          <img src="img/pahartarte-movil.webp" width="390" height="600" loading="lazy" alt="Diseño de la ficha de una obra en el móvil">
+          <figcaption><span class="meta">Fig. 7</span>Ficha de obra en el móvil.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="wrap" aria-labelledby="t-mas">
-      <div class="sec-head"><span class="meta">02</span><h2 id="t-mas">Más proyectos</h2><a class="u" href="https://github.com/andreszambranalinares-stack?tab=repositories" target="_blank" rel="noopener">Todos los repositorios ↗</a></div>
+      <div class="sec-head"><span class="meta">03</span><h2 id="t-mas">Más proyectos</h2><a class="u" href="https://github.com/andreszambranalinares-stack?tab=repositories" target="_blank" rel="noopener">Todos los repositorios ↗</a></div>
       <ul class="index" id="index">
         <li class="item" data-img="img/jerezbus.webp">
           <div class="item-row">
-            <span class="meta">02.1</span>
+            <span class="meta">03.1</span>
             <h3>Jerez Bus</h3>
             <p>Líneas, paradas y horarios de los autobuses de Jerez de la Frontera. Planifica trayectos y guarda rutas favoritas.</p>
             <p class="meta">React, TypeScript, Drizzle</p>
@@ -386,7 +434,7 @@
         </li>
         <li class="item" data-img="img/lapaki.webp">
           <div class="item-row">
-            <span class="meta">02.2</span>
+            <span class="meta">03.2</span>
             <h3>LA.PAKI GEMZZ</h3>
             <p>Web de gemas dentales: galería de trabajos con filtros, catálogo y reserva de citas.</p>
             <p class="meta">HTML, CSS, JavaScript</p>
@@ -399,7 +447,7 @@
         </li>
         <li class="item" data-img="img/reyes.webp">
           <div class="item-row">
-            <span class="meta">02.3</span>
+            <span class="meta">03.3</span>
             <h3>Carta de Reyes</h3>
             <p>App familiar: cada uno escribe su carta y los demás reservan en secreto qué van a regalar. El dueño de la carta no ve las reservas.</p>
             <p class="meta">JavaScript, Supabase</p>
@@ -411,7 +459,7 @@
         </li>
         <li class="item">
           <div class="item-row">
-            <span class="meta">02.4</span>
+            <span class="meta">03.4</span>
             <h3>Zambrana TPV</h3>
             <p>Punto de venta para hostelería: mesas, comandas, roles de usuario y gestión de alérgenos.</p>
             <p class="meta">JavaScript, PWA</p>
@@ -421,22 +469,11 @@
             </div>
           </div>
         </li>
-        <li class="item">
-          <div class="item-row">
-            <span class="meta">02.5</span>
-            <h3>Alimentación Miguel</h3>
-            <p>TPV e inventario para una tienda de alimentación: caja, lector de códigos de barras, stock e informes.</p>
-            <p class="meta">Java, Spring Boot, React, PostgreSQL</p>
-            <div class="links">
-              <a href="https://github.com/andreszambranalinares-stack/TPVAlimentacion-Miguel" target="_blank" rel="noopener">Código ↗</a>
-            </div>
-          </div>
-        </li>
       </ul>
     </section>
 
     <section class="wrap" id="sobre-mi" aria-labelledby="t-sobre">
-      <div class="sec-head"><span class="meta">03</span><h2 id="t-sobre">Sobre mí</h2></div>
+      <div class="sec-head"><span class="meta">04</span><h2 id="t-sobre">Sobre mí</h2></div>
       <div class="cols">
         <div data-reveal>
           <article class="entry">
@@ -468,7 +505,7 @@
 
   <footer class="contact" id="contacto">
     <div class="wrap">
-      <p class="meta kicker">04 — Contacto</p>
+      <p class="meta kicker">05 — Contacto</p>
       <a class="mail" href="mailto:andreszambranalinares@gmail.com">andreszambranalinares<br>@gmail.com</a>
       <div class="contact-actions">
         <button class="btn btn-solid" type="button" id="copy">Copiar correo</button>
